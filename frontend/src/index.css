@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f7fbff;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  background: radial-gradient(circle at 20% -10%, rgba(255, 63, 154, 0.25), transparent 32%),
+    radial-gradient(circle at 80% 5%, rgba(46, 181, 255, 0.25), transparent 30%),
+    radial-gradient(circle at 50% 110%, rgba(255, 217, 72, 0.18), transparent 25%),
+    linear-gradient(160deg, #050710, #0f1720 40%, #16162a 80%);
+  min-height: 100vh;
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 181, 255, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(46, 181, 255, 0);
+  }
+}
+
+.floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.pulse-ring {
+  animation: pulseRing 1.4s ease-out infinite;
+}
+
+.hero-sun {
+  position: absolute;
+  top: -60px;
+  right: -50px;
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(120deg, rgba(255, 63, 154, 0.5), rgba(255, 140, 0, 0.3));
+  border-radius: 50%;
+  filter: blur(10px);
+  animation: floaty 10s ease-in-out infinite;
+}
+
+.hero-sun::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: pulseRing 1.8s linear infinite;
+}
+
+.floating-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(46, 181, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 45px rgba(5, 7, 16, 0.45);
+}
+
+.panel-glow::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  filter: blur(16px);
+  opacity: 0.8;
+}
+
+.circle-burst {
+  position: absolute;
+  top: 120px;
+  left: 10%;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  animation: floaty 12s ease-in-out infinite;
+}
+
+.stage-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(46, 181, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(5, 7, 16, 0.4);
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255, 63, 154, 0.2), transparent 40%);
+  opacity: 0.6;
+  pointer-events: none;
+}
